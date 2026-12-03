@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="AUREA STREAM: películas, series, anime, novelas y televisión en vivo.">
+  <title>AUREA STREAM</title>
+  <link rel="preconnect" href="https://image.tmdb.org">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="./" aria-label="AUREA STREAM inicio"><span class="brand-mark"><i></i></span><span>AUREA <b>STREAM</b></span></a>
+      <div class="side-label">MENÚ PRINCIPAL</div>
+      <nav class="side-nav" aria-label="Navegación principal">
+        <button class="nav-item active" data-view="home"><span>⌂</span> Inicio</button>
+        <button class="nav-item" data-view="movies"><span>▣</span> Películas</button>
+        <button class="nav-item" data-view="tv"><span>▤</span> Series</button>
+        <button class="nav-item" data-view="animes"><span>✦</span> Anime</button>
+        <button class="nav-item" data-view="novels"><span>❖</span> Novelas</button>
+        <button class="nav-item" data-view="live"><span>◉</span> TV en vivo</button>
+      </nav>
+      <div class="side-label library-label">TU BIBLIOTECA</div>
+      <nav class="side-nav">
+        <button class="nav-item" data-view="favorites"><span>♡</span> Mi lista</button>
+        <button class="nav-item" data-view="history"><span>◷</span> Historial</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="profile-mini"><div class="avatar" id="sideAvatar">A</div><div><strong id="sideProfileName">Invitado</strong><small>Perfil local</small></div><button id="profileSwitch" title="Cambiar perfil">⌄</button></div>
+        <button class="quiet-link" id="settingsBtn">⚙ Ajustes</button>
+        <div class="sidebar-foot">AUREA STREAM <span>v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-brand" data-view="home"><span class="brand-mark"><i></i></span> AUREA <b>STREAM</b></button>
+        <div class="breadcrumbs" id="pageLabel">Descubre algo extraordinario</div>
+        <div class="top-actions">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar películas, series..." autocomplete="off"><kbd>/</kbd></label>
+          <button class="icon-button" id="topProfile" title="Perfil"><span id="topAvatar">A</span></button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="hero" id="hero">
+          <div class="hero-shade"></div>
+          <div class="hero-content">
+            <div class="eyebrow"><span class="gold-line"></span> DESTACADO PARA TI</div>
+            <div class="hero-kicker">UNA EXPERIENCIA DE OTRO NIVEL</div>
+            <h1>Historias que<br><i>te atrapan.</i></h1>
+            <p>Explora miles de películas, series y mucho más en un solo lugar.</p>
+            <div class="hero-actions"><button class="btn btn-gold" id="exploreBtn">Explorar catálogo <span>→</span></button><button class="btn btn-glass" id="heroInfo">Conocer más</button></div>
+          </div>
+          <div class="hero-counter"><span>01</span><i></i><span>04</span></div>
+        </div>
+        <div class="quick-categories">
+          <button data-view="movies"><span class="quick-icon">▣</span><span><b>Películas</b><small>Para cada momento</small></span><i>↗</i></button>
+          <button data-view="tv"><span class="quick-icon">▤</span><span><b>Series</b><small>Tu próxima obsesión</small></span><i>↗</i></button>
+          <button data-view="animes"><span class="quick-icon">✦</span><span><b>Anime</b><small>Otro mundo te espera</small></span><i>↗</i></button>
+          <button data-view="live"><span class="quick-icon live">◉</span><span><b>TV en vivo</b><small>Canales en directo</small></span><i>↗</i></button>
+        </div>
+        <section class="content-section">
+          <div class="section-heading"><div><div class="eyebrow">PARA DESCUBRIR</div><h2>Películas populares</h2></div><button class="text-link" data-view="movies">Ver catálogo <span>→</span></button></div>
+          <div class="poster-row" id="homeMovies"><div class="skeleton poster-skeleton"></div><div class="skeleton poster-skeleton"></div><div class="skeleton poster-skeleton"></div><div class="skeleton poster-skeleton"></div><div class="skeleton poster-skeleton"></div></div>
+        </section>
+        <section class="content-section">
+          <div class="section-heading"><div><div class="eyebrow">SIGUE EXPLORANDO</div><h2>Series para maratonear</h2></div><button class="text-link" data-view="tv">Ver todas <span>→</span></button></div>
+          <div class="poster-row" id="homeTv"><div class="skeleton poster-skeleton"></div><div class="skeleton poster-skeleton"></div><div class="skeleton poster-skeleton"></div><div class="skeleton poster-skeleton"></div></div>
+        </section>
+        <div class="home-footer"><span>✦</span> AUREA STREAM <small>El entretenimiento, a tu manera.</small></div>
+      </section>
+
+      <section class="view" id="view-catalog">
+        <div class="catalog-head"><div class="eyebrow" id="catalogEyebrow">EXPLORA</div><h1 id="catalogTitle">Películas</h1><p id="catalogDescription">Descubre historias que merecen ser vistas.</p></div>
+        <div class="filter-row"><div class="filter-tabs" id="filterTabs"></div><select id="yearFilter" aria-label="Filtrar por año"><option value="">Todos los años</option></select><select id="genreFilter" aria-label="Filtrar por género"><option value="">Todos los géneros</option></select></div>
+        <div class="results-meta"><span id="resultCount">Cargando catálogo...</span><select id="sortFilter"><option value="popular">Más populares</option><option value="recent">Más recientes</option><option value="az">Nombre A-Z</option></select></div>
+        <div class="poster-grid" id="catalogGrid"></div>
+        <div class="load-more-wrap"><button class="btn btn-outline" id="loadMore">Cargar más</button></div>
+      </section>
+
+      <section class="view" id="view-live">
+        <div class="catalog-head"><div class="eyebrow">EN DIRECTO</div><h1>TV en vivo</h1><p>Tus canales disponibles en AUREA STREAM.</p></div>
+        <div class="live-toolbar"><div class="live-status"><span class="live-dot"></span><span id="liveCount">Cargando canales…</span></div><select id="liveCategory" aria-label="Filtrar canales"><option value="">Todas las categorías</option></select></div>
+        <div class="poster-grid" id="liveGrid"></div>
+      </section>
+      <section class="view" id="view-search">
+        <div class="catalog-head"><div class="eyebrow">ENCUENTRA TU PRÓXIMA HISTORIA</div><h1>Buscar</h1><p id="searchSummary">Escribe un título para comenzar.</p></div>
+        <div class="poster-grid" id="searchGrid"></div>
+      </section>
+      <section class="view" id="view-library">
+        <div class="catalog-head"><div class="eyebrow">TU ESPACIO PERSONAL</div><h1 id="libraryTitle">Mi lista</h1><p id="libraryDescription">Todo lo que guardaste, en un solo lugar.</p></div>
+        <div class="poster-grid" id="libraryGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav">
+    <button class="active" data-view="home"><span>⌂</span>Inicio</button><button data-view="movies"><span>▣</span>Películas</button><button data-view="tv"><span>▤</span>Series</button><button data-view="live"><span>◉</span>TV en vivo</button><button id="mobileMore"><span>•••</span>Más</button>
+  </nav>
+
+  <div class="modal-backdrop" id="detailModal">
+    <div class="detail-modal modal-panel"><button class="modal-close" data-close>×</button><div class="detail-backdrop" id="detailBackdrop"></div><div class="detail-body"><div class="eyebrow" id="detailType">AUREA ORIGINAL</div><h2 id="detailTitle">Título</h2><div class="detail-meta" id="detailMeta"></div><p id="detailOverview"></p><div class="detail-actions"><button class="btn btn-gold" id="playDetail">▶ Reproducir</button><button class="btn btn-glass" id="saveDetail">♡ Mi lista</button></div><div id="episodeArea"></div></div></div>
+  </div>
+  <div class="modal-backdrop" id="playerModal">
+    <div class="player-panel modal-panel"><div class="player-top"><strong id="playerTitle">Reproduciendo</strong><button class="modal-close" data-close>×</button></div><div class="player-frame-wrap" id="playerFrame"></div></div>
+  </div>
+  <div class="modal-backdrop" id="profileModal"><div class="small-modal modal-panel"><button class="modal-close" data-close>×</button><div class="eyebrow">PERFILES DE ESTE DISPOSITIVO</div><h2>¿Quién está mirando?</h2><div id="profileList" class="profile-list"></div><div class="profile-create"><input id="newProfileName" maxlength="20" placeholder="Nombre del perfil"><button class="btn btn-gold" id="addProfile">Crear perfil</button></div><small>Los perfiles se guardan únicamente en este navegador.</small></div></div>
+  <div class="modal-backdrop" id="settingsModal"><div class="small-modal modal-panel"><button class="modal-close" data-close>×</button><div class="eyebrow">PERSONALIZA TU EXPERIENCIA</div><h2>Ajustes</h2><label class="setting-row"><span>Reducir animaciones</span><input type="checkbox" id="reduceMotion"></label><label class="setting-row"><span>Usar vista compacta</span><input type="checkbox" id="compactMode"></label><p class="muted-note">Los ajustes se guardan localmente en este dispositivo.</p><button class="btn btn-outline" id="clearLocal">Borrar datos locales</button></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+  <script src="./assets/js/live-tv-data.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
